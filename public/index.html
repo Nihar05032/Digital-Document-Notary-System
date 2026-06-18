@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Document Notary System</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Blockchain Micro Project</p>
+          <h1>Digital Document Notary System</h1>
+          <p class="lede">
+            Upload a file, convert it into a SHA-256 fingerprint, seal that
+            fingerprint into a blockchain block, and later verify that the file
+            has not been modified.
+          </p>
+          <div class="hero-flow">
+            <span>Upload file</span>
+            <span>Hash with SHA-256</span>
+            <span>Mine block</span>
+            <span>Verify later</span>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <p class="mini-label">Project logic</p>
+          <code>File -> Hash -> Blockchain -> Re-hash -> Compare</code>
+          <p>
+            The original file is never stored in the ledger, only its
+            cryptographic fingerprint.
+          </p>
+        </aside>
+      </header>
+
+      <section class="dashboard" id="metrics"></section>
+
+      <main class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="mini-label">Step 1</p>
+              <h2>Notarize a Document</h2>
+            </div>
+          </div>
+          <form id="notarize-form" class="stack">
+            <label class="file-drop">
+              <span>Select any document to notarize</span>
+              <input type="file" id="notarize-file" required />
+            </label>
+            <button type="submit">Create Blockchain Proof</button>
+          </form>
+          <div id="notarize-result" class="result-card empty">
+            Waiting for a file to notarize.
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="mini-label">Step 2</p>
+              <h2>Verify a Document</h2>
+            </div>
+          </div>
+          <form id="verify-form" class="stack">
+            <label class="file-drop alt">
+              <span>Upload a document again to verify it</span>
+              <input type="file" id="verify-file" required />
+            </label>
+            <button type="submit" class="secondary">Verify Integrity</button>
+          </form>
+          <div id="verify-result" class="result-card empty">
+            Verification result will appear here.
+          </div>
+        </section>
+      </main>
+
+      <section class="panel chain-panel">
+        <div class="panel-head">
+          <div>
+            <p class="mini-label">Ledger</p>
+            <h2>Blockchain Explorer</h2>
+          </div>
+          <button id="refresh-chain" class="ghost">Refresh Chain</button>
+        </div>
+        <div id="chain-list" class="chain-list"></div>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

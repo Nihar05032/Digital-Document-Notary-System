@@ -1,0 +1,16 @@
+{
+  "name": "document-notary-blockchain-demo",
+  "version": "1.0.0",
+  "description": "Micro project demonstrating blockchain-based document notarization and verification.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "blockchain",
+    "notary",
+    "document-verification",
+    "sha256"
+  ],
+  "license": "MIT"
+}
